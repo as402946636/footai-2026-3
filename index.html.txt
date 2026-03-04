@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FootAI 2026 · 足球赛事分析</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto}
+body{background:#0b1220;color:#e6e9f0;min-height:100vh}
+.container{max-width:960px;margin:0 auto;padding:20px}
+.header{text-align:center;padding:30px 0;border-bottom:1px solid #1e293b}
+h1{font-size:30px;color:#00e0ff;margin-bottom:6px}
+.sub{color:#94a3b8;font-size:14px}
+.card{background:#121a29;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 8px 30px rgba(0,0,0,0.2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+select,input{width:100%;padding:14px;background:#1e293b;border:none;border-radius:10px;color:#fff;font-size:15px}
+.btn{width:100%;padding:16px;background:#00aaff;border:none;border-radius:12px;color:#fff;font-weight:bold;font-size:16px;margin-top:12px;cursor:pointer}
+.result{display:none;margin-top:20px}
+.iframe-box{width:100%;height:700px;border:none;border-radius:12px}
+.warn{background:#1a1406;color:#f59e0b;padding:12px;border-radius:8px;margin-top:16px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>FootAI 2026 · 足球赛事AI分析</h1>
+    <p class="sub">雷速｜懂球帝｜必发 · 只看真实数据 · 爆冷概率预测</p>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <select id="league">
+        <option>英超</option>
+        <option>西甲</option>
+        <option>德甲</option>
+        <option>意甲</option>
+        <option>法甲</option>
+        <option>中超</option>
+        <option>沙特联</option>
+        <option>美职联</option>
+        <option>日职联</option>
+        <option>巴甲</option>
+        <option>阿甲</option>
+        <option>欧冠</option>
+        <option>亚冠</option>
+        <option>世界杯</option>
+        <option>亚洲杯</option>
+        <option>欧罗巴</option>
+        <option>欧协联</option>
+      </select>
+
+      <input id="home" placeholder="主队 如：曼城">
+      <input id="away" placeholder="客队 如：阿森纳">
+      
+      <select id="day">
+        <option>今天（2026-03-04）</option>
+        <option>明天（2026-03-05）</option>
+        <option>后天（2026-03-06）</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="go()">🚀 开始AI深度分析</button>
+  </div>
+
+  <div class="card result" id="result">
+    <!-- 已替换为你的扣子预览链接 -->
+    <iframe class="iframe-box" src="https://www.coze.cn/chat/7613150679754031139"></iframe>
+    <div class="warn">
+      ⚠️ 本分析仅为2026真实数据参考，不构成投注建议
+    </div>
+  </div>
+</div>
+
+<script>
+function go(){
+  const l = document.getElementById('league').value
+  const h = document.getElementById('home').value
+  const a = document.getElementById('away').value
+  const day = document.getElementById('day').value
+  const date = day.replace(/[^\d-]/g,'')
+
+  if(!h || !a){
+    alert('请输入主队和客队！');
+    return;
+  }
+  
+  document.getElementById('result').style.display = "block";
+  document.getElementById('result').scrollIntoView({behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
